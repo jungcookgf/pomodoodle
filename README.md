@@ -11,15 +11,22 @@ with the harvest in a basket.
 
 ## Use it
 
-**Website:** open `index.html` from a web server (or the GitHub Pages link once it's published).
-You can install it as an app from Chrome / Edge (install icon in the address bar) or Safari (File → Add to Dock).
+**Website (any computer, tablet or phone):** **https://jungcookgf.github.io/pomodoodle/**
+- Install it as an app: Chrome / Edge → the install icon in the address bar · Safari on Mac → File → Add to Dock ·
+  iPhone → Share → Add to Home Screen.
+- The first click turns the sound on (browsers don't play sound before you click).
 
-**Mac app:** a floating window shaped like the drawing, always on top (📌 to turn that off).
-Drag it by the title; — minimizes, × quits.
+**Mac app:** download **[Pomodoodle-Mac.zip](https://github.com/jungcookgf/pomodoodle/releases/latest/download/Pomodoodle-Mac.zip)**.
+A floating window shaped like the drawing, on top of your other windows (📌 to turn that off).
+Drag it by the title; — minimizes, × quits. It works offline.
+1. Unzip it and drag **Pomodoodle** to your **Applications** folder, then open it.
+2. The first time, macOS may say it can't check the app (it isn't from the App Store). Go to
+   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+3. Allow **notifications** when asked, so you know when time's up even if the window is hidden.
 
-```bash
-./macos/scripts/build-app.sh   # builds and installs ~/Applications/Pomodoodle.app (needs Xcode)
-```
+Works on macOS 13 Ventura or newer, Apple Silicon and Intel.
+
+To build the Mac app yourself (needs Xcode): `./macos/scripts/build-app.sh`
 
 ## How it's made
 
