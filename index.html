@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pomodoodle</title>
+    <meta name="description" content="A hand-drawn pomodoro timer: a tomato grows while you focus." />
+    <meta name="theme-color" content="#f6d3c9" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // inside the Mac app the page is a transparent floating window
+      if (window.webkit?.messageHandlers?.pd) document.documentElement.classList.add('native')
+    </script>
+  </head>
+  <body>
+    <div class="window sk" id="win" data-fill="#f4a259" data-shadow="#4a2e22" data-r="20" data-sw="2.8">
+      <header class="titlebar" id="titlebar">
+        <h1>Pomodoodle</h1>
+        <div class="win-btns native-only">
+          <button class="wbtn sk" id="min" data-fill="#ffd36e" data-r="6" aria-label="Minimize">
+            <svg viewBox="0 0 20 20"><path d="M5 11 L15 10.5" /></svg>
+          </button>
+          <button class="wbtn sk" id="close" data-fill="#ffd36e" data-r="6" aria-label="Close">
+            <svg viewBox="0 0 20 20"><path d="M5.5 5.5 L14.5 14.3 M14.6 5.4 L5.4 14.6" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="paper sk" id="paper" data-fill="#fdf6e9" data-r="14">
+        <div class="time" id="time" aria-live="off"></div>
+        <div class="label" id="label"></div>
+
+        <div class="controls">
+          <button class="btn sk" id="play" data-fill="#f28c5c" data-shadow="#4a2e22" aria-label="Start">
+            <svg class="ic" viewBox="0 0 32 32" id="playIcon"><path d="M10 7 L24 16 L10 25 Z" class="solid" /></svg>
+          </button>
+          <button class="btn sk" id="reset" data-fill="#ffd36e" data-shadow="#4a2e22" aria-label="Restart this timer" title="Restart (R)">
+            <svg class="ic" viewBox="0 0 32 32"><path d="M24.5 13.5 A9 9 0 1 0 23 21.5" /><path d="M25.5 6.5 L24.8 13.8 L17.6 12.6" /></svg>
+          </button>
+          <button class="btn sk text" id="opts" data-fill="#ffd36e" data-shadow="#4a2e22">Options</button>
+        </div>
+
+        <div class="bottom">
+          <div class="picture sk sk-top" id="picture" data-r="16" data-sw="2.6">
+            <div class="clip"><svg id="scene" role="img" aria-label="A little drawing that changes with the timer"></svg></div>
+          </div>
+          <div class="side">
+            <button class="sbtn sk" id="soundsBtn" data-fill="#b8d4f5" data-shadow="#4a2e22" aria-label="Background sounds" title="Background sounds">
+              <svg class="ic" viewBox="0 0 32 32"><path d="M11 22 V8.5 L24 6 V19.5" /><ellipse cx="8.2" cy="22.4" rx="3.3" ry="2.6" class="solid" /><ellipse cx="21.2" cy="20" rx="3.3" ry="2.6" class="solid" /></svg>
+            </button>
+            <button class="sbtn sk" id="skip" data-fill="#bfe8cf" data-shadow="#4a2e22" aria-label="Skip to the next timer" title="Skip (N)">
+              <svg class="ic" viewBox="0 0 32 32"><path d="M7 8 L17 16 L7 24 Z" class="solid" /><path d="M16 8 L26 16 L16 24 Z" class="solid" /></svg>
+            </button>
+            <button class="sbtn sk native-only" id="pin" data-fill="#dcc8f2" data-shadow="#4a2e22" aria-label="Keep on top" title="Keep on top of other windows">
+              <svg class="ic" viewBox="0 0 32 32"><path d="M12 5 L20 5 L19 13 L23 17 L9 17 L13 13 Z" class="solid" /><path d="M16 17 L16 27" /></svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- background sounds -->
+      <div class="pop sk" id="soundPop" data-fill="#fdf6e9" data-shadow="#4a2e22" data-r="14" hidden>
+        <div class="pop-head"><b>Background sounds</b><button class="x" data-close aria-label="Close">×</button></div>
+        <div class="chips" id="chips"></div>
+        <label class="slider">Volume <input type="range" id="ambVol" min="0" max="1" step="0.01" /></label>
+      </div>
+
+      <!-- options -->
+      <div class="pop sk sheet" id="optsPop" data-fill="#fdf6e9" data-shadow="#4a2e22" data-r="14" hidden>
+        <div class="pop-head"><b>Options</b><button class="x" data-close aria-label="Close">×</button></div>
+        <div class="steppers">
+          <div class="stepper" data-key="focus" data-min="1" data-max="90"><span>Focus</span><button class="sk" data-r="8" data-fill="#ffd36e">−</button><output></output><button class="sk" data-r="8" data-fill="#ffd36e">+</button><small>min</small></div>
+          <div class="stepper" data-key="short" data-min="1" data-max="30"><span>Short break</span><button class="sk" data-r="8" data-fill="#ffd36e">−</button><output></output><button class="sk" data-r="8" data-fill="#ffd36e">+</button><small>min</small></div>
+          <div class="stepper" data-key="long" data-min="1" data-max="60"><span>Long break</span><button class="sk" data-r="8" data-fill="#ffd36e">−</button><output></output><button class="sk" data-r="8" data-fill="#ffd36e">+</button><small>min</small></div>
+          <div class="stepper" data-key="every" data-min="2" data-max="8"><span>Long break every</span><button class="sk" data-r="8" data-fill="#ffd36e">−</button><output></output><button class="sk" data-r="8" data-fill="#ffd36e">+</button><small>focus</small></div>
+        </div>
+        <label class="check"><input type="checkbox" id="auto" /> <span>Start the next timer by itself</span></label>
+        <label class="slider">Bell <input type="range" id="bellVol" min="0" max="1" step="0.01" /> <button class="sk mini" id="testBell" data-r="8" data-fill="#ffd36e">test</button></label>
+        <button class="link web-only" id="notifyBtn">🔔 Tell me when time's up (notifications)</button>
+        <button class="link" id="resetCount">Start again from session 1</button>
+      </div>
+    </div>
+
+    <p class="web-only foot">Space = start / pause · R = restart · N = next</p>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
