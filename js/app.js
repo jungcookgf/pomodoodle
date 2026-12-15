@@ -120,6 +120,21 @@ function skip() {
 
 // ---------- drawing it ----------
 
+// the label always stays on one line ("Session 12 · Short break" is long): shrink the letters a bit if needed
+let fitted = ''
+function fitLabel(el) {
+  if (fitted === el.textContent + el.clientWidth) return
+  fitted = el.textContent + el.clientWidth
+  let size = 22
+  el.style.fontSize = size + 'px'
+  el.style.letterSpacing = ''
+  while (el.scrollWidth > el.clientWidth && size > 14) {
+    size -= 1
+    el.style.fontSize = size + 'px'
+    el.style.letterSpacing = size < 19 ? '1px' : ''
+  }
+}
+
 const scene = createScene($('scene'))
 let shownTime = ''
 function render() {
@@ -135,6 +150,7 @@ function render() {
   const label = $('label')
   label.textContent = st.finished ? (st.phase === 'focus' ? "Time's up! 🍅" : 'Break is over!') : `Session ${st.session} · ${NAMES[st.phase]}`
   label.classList.toggle('ring', st.finished)
+  fitLabel(label)
 
   $('playIcon').innerHTML = st.running
     ? '<path d="M10 8 L10.5 24 M21.5 8 L21 24" style="stroke-width:5"/>'
@@ -295,8 +311,13 @@ document.fonts.ready.then(() => {
   render()
   if (native) {
     tell({ type: 'pin', on: S.pin })
-    const r = $('win').getBoundingClientRect()
-    tell({ type: 'size', w: Math.ceil(r.width + 20), h: Math.ceil(r.height + 22) })
+    // the Mac window is exactly the size of the drawn card, and follows it if it ever changes
+    const fit = () => {
+      const r = $('win').getBoundingClientRect()
+      tell({ type: 'size', w: Math.ceil(r.width + 20), h: Math.ceil(r.height + 22) })
+    }
+    new ResizeObserver(fit).observe($('win'))
+    fit()
   }
 })
 render()

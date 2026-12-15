@@ -64,7 +64,7 @@ html.native .web-only { display: none !important; }
 .time { display: flex; justify-content: center; font-size: min(108px, 28vw); font-weight: 700; line-height: 0.95; margin-top: 2px; }
 .time span { display: inline-block; width: 0.5em; text-align: center; }
 .time .colon { width: 0.28em; }
-.label { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 14px; min-height: 1.2em; }
+.label { white-space: nowrap; overflow: hidden; text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 14px; height: 32px; line-height: 32px; }
 .label.ring { animation: wiggle 0.5s ease-in-out infinite; }
 
 .controls { display: grid; grid-template-columns: 1.05fr 0.8fr 1.25fr; gap: 12px; margin-bottom: 16px; }
