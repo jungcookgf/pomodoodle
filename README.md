@@ -26,7 +26,14 @@ Drag it by the title; — minimizes, × quits. It works offline.
 
 Works on macOS 13 Ventura or newer, Apple Silicon and Intel.
 
-To build the Mac app yourself (needs Xcode): `./macos/scripts/build-app.sh`
+**Windows app:** download **[Pomodoodle-Windows.zip](https://github.com/jungcookgf/pomodoodle/releases/latest/download/Pomodoodle-Windows.zip)**.
+A small pink window with the timer, on top of your other windows (📌 to turn that off). Drag it by the title; — minimizes, × quits. It works offline.
+1. Unzip it and put **Pomodoodle.exe** anywhere you like (for example in Documents), then open it. Nothing to install.
+2. Windows may say *"Windows protected your PC"* (the app isn't signed by a company): click **More info → Run anyway**.
+
+Works on Windows 10 and 11 (64-bit). When time's up and the window is hidden, its taskbar button blinks.
+
+To build the Mac app yourself (needs Xcode): `./macos/scripts/build-app.sh` · the Windows app (`windows/`) is built by GitHub Actions.
 
 ## How it's made
 
@@ -41,6 +48,7 @@ Plain HTML, CSS and JavaScript (no build step):
 | `js/scene.js` | the picture that changes (SVG drawings) |
 | `js/sound.js` | the bell and the background sounds (Web Audio) |
 | `macos/` | the Mac app (SwiftUI/AppKit + WebKit) that shows the same page |
+| `windows/` | the Windows app (C# + WebView2) that shows the same page |
 
 Inspired by the cozy hand-drawn pomodoro timers people share online; all drawings and sounds here are original.
 
