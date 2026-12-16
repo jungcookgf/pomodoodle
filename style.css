@@ -44,6 +44,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html.native, html.native body { background: transparent; }
 html.native { --w: 372px; } /* fixed in the app: the window follows the card, so the card must not follow the window */
 html.native body { display: block; min-height: 0; padding: 10px 10px 12px; }
+html.native.win, html.native.win body {
+  background-color: #f6d3c9;
+  background-image: radial-gradient(#e9b3a6 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
 html:not(.native) .native-only { display: none !important; }
 html.native .web-only { display: none !important; }
 

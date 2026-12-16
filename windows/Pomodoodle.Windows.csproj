@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pomodoodle for Windows: a small window with the same page as the website (Microsoft Edge WebView2). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Pomodoodle</AssemblyName>
+    <RootNamespace>Pomodoodle</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Pomodoodle</Product>
+    <Company>jungcookgf</Company>
+    <ApplicationIcon>Pomodoodle.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <StartupObject>Pomodoodle.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+    <EmbeddedResource Include="Pomodoodle.ico" LogicalName="Pomodoodle.ico" />
+    <!-- the website files go inside the .exe (it works offline) -->
+    <EmbeddedResource Include="../index.html;../style.css;../icon.svg;../icon-192.png;../manifest.webmanifest" LogicalName="web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../js/*.js" LogicalName="web/js/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../fonts/*.woff2" LogicalName="web/fonts/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

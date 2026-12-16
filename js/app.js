@@ -5,7 +5,8 @@ import { createScene } from './scene.js'
 import * as sound from './sound.js'
 
 const $ = (id) => document.getElementById(id)
-const native = window.webkit?.messageHandlers?.pd
+// the Mac app (WebKit) or the Windows app (WebView2), or null on the website
+const native = window.webkit?.messageHandlers?.pd ?? (window.chrome?.webview ? { postMessage: (m) => window.chrome.webview.postMessage(m) } : null)
 const tell = (msg) => native?.postMessage(msg)
 
 // ---------- settings + state (kept in this browser) ----------
@@ -264,7 +265,12 @@ if ('Notification' in window && !native) {
   upd()
 } else $('notifyBtn').hidden = true
 
-// Mac window buttons
+// Windows app: drag the window by the title (the Mac app has its own drag strip)
+$('titlebar').addEventListener('pointerdown', (e) => {
+  if (e.button === 0 && !e.target.closest('button')) tell({ type: 'drag' })
+})
+
+// Mac / Windows window buttons
 $('close').onclick = () => tell({ type: 'close' })
 $('min').onclick = () => tell({ type: 'minimize' })
 $('pin').onclick = () => {

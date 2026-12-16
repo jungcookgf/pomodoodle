@@ -13,6 +13,8 @@
     <script>
       // inside the Mac app the page is a transparent floating window
       if (window.webkit?.messageHandlers?.pd) document.documentElement.classList.add('native')
+      // inside the Windows app: a small pink window
+      if (window.chrome?.webview) document.documentElement.classList.add('native', 'win')
     </script>
   </head>
   <body>

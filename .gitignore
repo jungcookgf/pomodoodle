@@ -1,3 +1,5 @@
 .DS_Store
 macos/.build/
 macos/build/
+windows/bin/
+windows/obj/
